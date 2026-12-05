@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barnes-Tapps-Wilson Transportation &amp; Logistics LLC</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0f172a;
+      --surface-alt: #162238;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --body: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #112240 0%, var(--bg) 55%);
+      color: var(--body);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      background: linear-gradient(145deg, #111c33 0%, #0b1324 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 24px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--body);
+      max-width: 760px;
+      margin-bottom: 20px;
+    }
+
+    .cred-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cred-pill {
+      background: #1e293b;
+      color: #f1f5f9;
+      border: 1px solid #334155;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: var(--accent-soft); }
+
+    /* Interactive Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: #334155; }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #07101f;
+      border-color: var(--accent);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    h2 { font-size: 20px; color: var(--text); margin-bottom: 6px; }
+    .section-desc { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+    /* Expandable R&D Cards */
+    .rd-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .rd-card {
+      background: #0b1324;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .rd-card.open { border-color: rgba(56, 189, 248, 0.5); }
+
+    .rd-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 18px 20px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rd-title-group { display: flex; flex-direction: column; gap: 4px; }
+
+    .status-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .rd-name { font-size: 17px; font-weight: 700; color: var(--text); }
+    .rd-short { font-size: 13px; color: var(--muted); }
+
+    .chevron {
+      font-size: 18px;
+      color: var(--accent);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .rd-card.open .chevron { transform: rotate(180deg); }
+
+    .rd-body {
+      display: none;
+      padding: 0 20px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--body);
+    }
+
+    .rd-card.open .rd-body { display: block; padding-top: 14px; }
+
+    .rd-body ul { padding-left: 18px; margin-top: 8px; }
+    .rd-body li { margin-bottom: 6px; }
+
+    /* Operations Grid & NAICS */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .info-box {
+      background: #0b1324;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .info-box h3 { font-size: 15px; color: var(--text); margin-bottom: 6px; }
+    .info-box p { font-size: 14px; color: var(--muted); }
+
+    .naics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .naics-item {
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .naics-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #7dd3fc;
+      display: block;
+    }
+
+    .naics-label { font-size: 12px; color: var(--body); }
+
+    /* Contact & Footer */
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--accent); color: #07101f; }
+    .btn-secondary {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Corridor Logistics &amp; Software R&amp;D</div>
+      <h1>Barnes-Tapps-Wilson Transportation &amp; Logistics LLC</h1>
+      <p class="subtitle">
+        Active SAM.gov small business and SBA SBIR.gov registered company headquartered in Westwego, Louisiana. Supporting 24/7 non-hazardous Gulf Coast industrial corridor freight while developing proprietary logistics, federal contracting, and AI workflow software systems.
+      </p>
+      <div class="cred-bar">
+        <span class="cred-pill">
+          UEI: XS5SCWBNXDC8
+          <button class="copy-btn" onclick="copyText('XS5SCWBNXDC8', this)">Copy</button>
+        </span>
+        <span class="cred-pill">
+          CAGE: 9SZ3501
+          <button class="copy-btn" onclick="copyText('9SZ3501', this)">Copy</button>
+        </span>
+        <span class="cred-pill">Verified HUBZone</span>
+        <span class="cred-pill">SAM.gov &amp; SBA SBIR.gov</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="openTab('rd', this)">Software R&amp;D (5)</button>
+      <button class="tab-btn" onclick="openTab('ops', this)">Freight Operations</button>
+      <button class="tab-btn" onclick="openTab('naics', this)">Credentials &amp; NAICS</button>
+      <button class="tab-btn" onclick="openTab('contact', this)">Contact</button>
+    </nav>
+
+    <!-- Tab 1: Software R&D -->
+    <section id="rd" class="tab-panel active">
+      <div class="section-card">
+        <h2>Proprietary Software R&amp;D Portfolio</h2>
+        <p class="section-desc">Tap any system below to expand its scope. All five platforms are currently in active research and development.</p>
+
+        <div class="rd-list">
+          <div class="rd-card open">
+            <button class="rd-header" onclick="toggleCard(this)">
+              <div class="rd-title-group">
+                <span class="status-tag">In Development / R&amp;D</span>
+                <span class="rd-name">CorridorFlow TMS</span>
+                <span class="rd-short">Expedited dispatch &amp; compliance workflow R&amp;D</span>
+              </div>
+              <span class="chevron">&#9662;</span>
+            </button>
+            <div class="rd-body">
+              <p>Designed to streamline time-critical industrial corridor dispatch, route visibility, and regulatory documentation.</p>
+              <ul>
+                <li>Automated load lifecycle tracking for 24/7 Gulf Coast freight movements.</li>
+                <li>Compliance-first workflow architecture for carrier and shipper audit readiness.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rd-card">
+            <button class="rd-header" onclick="toggleCard(this)">
+              <div class="rd-title-group">
+                <span class="status-tag">In Development / R&amp;D</span>
+                <span class="rd-name">GovContractAI</span>
+                <span class="rd-short">Federal procurement &amp; audit workflow R&amp;D</span>
+              </div>
+              <span class="chevron">&#9662;</span>
+            </button>
+            <div class="rd-body">
+              <p>Research initiative focused on assisting small businesses with federal solicitation analysis, compliance checklists, and proposal readiness.</p>
+              <ul>
+                <li>Structured NAICS and FAR/DFARS requirement parsing.</li>
+                <li>Audit-ready document organization for SAM.gov and SBIR/STTR workflows.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rd-card">
+            <button class="rd-header" onclick="toggleCard(this)">
+              <div class="rd-title-group">
+                <span class="status-tag">In Development / R&amp;D</span>
+                <span class="rd-name">CorridorBroker TMS</span>
+                <span class="rd-short">Corridor freight matching &amp; carrier coordination R&amp;D</span>
+              </div>
+              <span class="chevron">&#9662;</span>
+            </button>
+            <div class="rd-body">
+              <p>Brokerage and carrier-coordination engine built to reduce deadhead miles and accelerate regional capacity matching.</p>
+              <ul>
+                <li>Regional lane intelligence tailored to Gulf Coast industrial corridors.</li>
+                <li>Carrier onboarding, verification, and dispatch handoff automation.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rd-card">
+            <button class="rd-header" onclick="toggleCard(this)">
+              <div class="rd-title-group">
+                <span class="status-tag">In Development / R&amp;D</span>
+                <span class="rd-name">CorLaboration Board</span>
+                <span class="rd-short">Multi-agent &amp; team coordination workspace R&amp;D</span>
+              </div>
+              <span class="chevron">&#9662;</span>
+            </button>
+            <div class="rd-body">
+              <p>Operational command workspace uniting human operators and AI agents around shared tasks, escalations, and logistics milestones.</p>
+              <ul>
+                <li>Real-time task routing between dispatchers, compliance leads, and automated agents.</li>
+                <li>Unified activity logs for operational accountability.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rd-card">
+            <button class="rd-header" onclick="toggleCard(this)">
+              <div class="rd-title-group">
+                <span class="status-tag">In Development / R&amp;D</span>
+                <span class="rd-name">CX AI Concierge &amp; CSAT Feedback System</span>
+                <span class="rd-short">Customer experience &amp; quality telemetry R&amp;D</span>
+              </div>
+              <span class="chevron">&#9662;</span>
+            </button>
+            <div class="rd-body">
+              <p>Automated shipper communication and post-delivery satisfaction telemetry designed to keep service quality measurable.</p>
+              <ul>
+                <li>Proactive shipment status updates and exception handling.</li>
+                <li>Structured CSAT scoring and continuous improvement analytics.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Operations -->
+    <section id="ops" class="tab-panel">
+      <div class="section-card">
+        <h2>Gulf Coast Freight Operations</h2>
+        <p class="section-desc">24/7 non-hazardous industrial corridor logistics headquartered in Westwego, Louisiana.</p>
+        <div class="info-grid">
+          <div class="info-box">
+            <h3>24/7 Corridor Coverage</h3>
+            <p>Dedicated non-hazardous freight support serving industrial shippers and regional supply chains across the Gulf Coast.</p>
+          </div>
+          <div class="info-box">
+            <h3>Expedited &amp; Scheduled</h3>
+            <p>Responsive dispatch built for both recurring commercial lanes and time-sensitive operational freight.</p>
+          </div>
+          <div class="info-box">
+            <h3>Tech-Enabled Roadmap</h3>
+            <p>Field operations directly inform our internal software R&amp;D, ensuring every tool solves real dispatch and compliance bottlenecks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: NAICS & Credentials -->
+    <section id="naics" class="tab-panel">
+      <div class="section-card">
+        <h2>Registered NAICS Codes</h2>
+        <p class="section-desc">Primary and secondary North American Industry Classification System codes.</p>
+        <div class="naics-grid">
+          <div class="naics-item"><span class="naics-code">484110</span><span class="naics-label">General Freight Trucking, Local</span></div>
+          <div class="naics-item"><span class="naics-code">484121</span><span class="naics-label">General Freight Trucking, Long-Distance, TL</span></div>
+          <div class="naics-item"><span class="naics-code">484220</span><span class="naics-label">Specialized Freight Trucking, Local</span></div>
+          <div class="naics-item"><span class="naics-code">488510</span><span class="naics-label">Freight Transportation Arrangement</span></div>
+          <div class="naics-item"><span class="naics-code">541511</span><span class="naics-label">Custom Computer Programming Services</span></div>
+          <div class="naics-item"><span class="naics-code">541715</span><span class="naics-label">R&amp;D in Physical, Engineering &amp; Life Sciences</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Contact -->
+    <section id="contact" class="tab-panel">
+      <div class="section-card">
+        <h2>Contact &amp; Headquarters</h2>
+        <p class="section-desc">Barnes-Tapps-Wilson Transportation &amp; Logistics LLC</p>
+        <div class="info-grid">
+          <div class="info-box">
+            <h3>Headquarters</h3>
+            <p>313 Travis Drive<br />Westwego, LA 70094</p>
+          </div>
+          <div class="info-box">
+            <h3>Direct Contact</h3>
+            <p>wbarnes@btwtransportationlogistics.com<br />(504) 356-3716</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="btn-primary" href="mailto:wbarnes@btwtransportationlogistics.com">Email Us</a>
+          <a class="btn-secondary" href="tel:+15043563716">Call (504) 356-3716</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; Barnes-Tapps-Wilson Transportation &amp; Logistics LLC &middot; Westwego, LA &middot; UEI: XS5SCWBNXDC8 &middot; CAGE: 9SZ3501
+    </footer>
+  </div>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function toggleCard(btn) {
+      btn.closest('.rd-card').classList.toggle('open');
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = old, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
